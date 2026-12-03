@@ -110,6 +110,15 @@ final class Admin {
 					$this->text_row( 'js_dir', 'js フォルダ', $js, '例: <code>js</code>, <code>assets/js</code>（既定: <code>js</code>）' );
 					?>
 					<tr>
+						<th scope="row">エディタ用 css</th>
+						<td>
+							<label>
+								<input type="checkbox" name="<?php echo esc_attr( OPTION_NAME . '[editor_style]' ); ?>" value="1" <?php checked( (bool) $v['editor_style'] ); ?>>
+								<code><?php echo esc_html( $css ); ?>/editor-{投稿タイプ}.css</code> をエディタの編集領域に適用する（既定: 有効）
+							</label>
+						</td>
+					</tr>
+					<tr>
 						<th scope="row">デバッグ</th>
 						<td>
 							<label>

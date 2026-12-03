@@ -29,6 +29,9 @@ final class Editor_Style {
 	) {}
 
 	public function register(): void {
+		if ( ! $this->settings->bool( 'editor_style' ) ) {
+			return;
+		}
 		add_filter( 'block_editor_settings_all', array( $this, 'block_editor' ), 10, 2 );
 		add_filter( 'mce_css', array( $this, 'classic_editor' ) );
 	}

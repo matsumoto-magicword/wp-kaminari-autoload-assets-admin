@@ -22,6 +22,7 @@ final class Settings {
 		return array(
 			'css_dir'       => 'css',
 			'js_dir'        => 'js',
+			'editor_style'  => true,
 			'debug_console' => true,
 		);
 	}
@@ -68,6 +69,7 @@ final class Settings {
 			$out[ $key ] = '' === $path ? $defaults[ $key ] : $path;
 		}
 
+		$out['editor_style']  = ! empty( $input['editor_style'] );
 		$out['debug_console'] = ! empty( $input['debug_console'] );
 
 		return $out;
