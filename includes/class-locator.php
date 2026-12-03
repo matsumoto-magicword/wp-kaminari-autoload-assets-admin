@@ -1,6 +1,9 @@
 <?php
 /**
- * テーマフォルダ内のファイルを探す（子テーマ → 親テーマの順）。
+ * 有効なテーマのフォルダ内のファイルを探す。
+ *
+ * 子テーマ使用時も子テーマのフォルダのみを探し、親テーマは探さない
+ * （親テーマ側の同名ファイルが意図せず読み込まれるのを防ぐため）。
  */
 
 declare(strict_types=1);
@@ -32,27 +35,22 @@ final class Locator {
 			return null;
 		}
 
-		$roots = array( get_stylesheet_directory() => get_stylesheet_directory_uri() );
-		$roots[ get_template_directory() ] = get_template_directory_uri();
-
-		foreach ( $roots as $dir => $uri ) {
-			$path = $dir . '/' . $relative;
-			if ( ! is_file( $path ) || ! is_readable( $path ) ) {
-				continue;
-			}
-			// シンボリックリンク等でテーマフォルダの外を指していないか確認。
-			$real_dir  = realpath( $dir );
-			$real_path = realpath( $path );
-			if ( false === $real_dir || false === $real_path
-				|| ! str_starts_with( wp_normalize_path( $real_path ), trailingslashit( wp_normalize_path( $real_dir ) ) ) ) {
-				continue;
-			}
-			return array(
-				'path'     => $path,
-				'url'      => $uri . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $relative ) ) ),
-				'relative' => $relative,
-			);
+		$dir  = get_stylesheet_directory();
+		$path = $dir . '/' . $relative;
+		if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+			return null;
 		}
-		return null;
+		// シンボリックリンク等でテーマフォルダの外を指していないか確認。
+		$real_dir  = realpath( $dir );
+		$real_path = realpath( $path );
+		if ( false === $real_dir || false === $real_path
+			|| ! str_starts_with( wp_normalize_path( $real_path ), trailingslashit( wp_normalize_path( $real_dir ) ) ) ) {
+			return null;
+		}
+		return array(
+			'path'     => $path,
+			'url'      => get_stylesheet_directory_uri() . '/' . implode( '/', array_map( 'rawurlencode', explode( '/', $relative ) ) ),
+			'relative' => $relative,
+		);
 	}
 }

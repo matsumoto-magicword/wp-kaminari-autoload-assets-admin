@@ -3,7 +3,7 @@
  * Plugin Name:       Kaminari Autoload Assets Admin
  * Plugin URI:        https://kaminarimagazine.com/
  * Description:       テーマフォルダ内の css / js を、表示中の管理画面に応じて自動で読み込みます。投稿タイプ別のエディタ用 css にも対応。
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires PHP:      8.3
  * Author:            Kaminari
  * Author URI:        https://kaminarimagazine.com/
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION     = '1.0.1';
+const VERSION     = '1.0.2';
 const PLUGIN_FILE = __FILE__;
 const OPTION_NAME = 'kaminari_autoload_assets_admin';
 
